@@ -17,6 +17,22 @@ published.
 
 ---
 
+## 2026.12.0 — 2026-12-27
+
+Dependency security updates. Updating is recommended on every platform: the libgit2 fixes are for
+bugs that a malicious repository can trigger, and libgit2 is built into both the Linux and Windows
+versions.
+
+### Security
+
+- **libgit2 1.9.8**, up from 1.9.7. Reading the history of a crafted SHA-256 repository could
+  corrupt memory (CVE-2026-154462), and a crafted repository could write files outside the working
+  tree through a symlink, on checkout on a case-insensitive filesystem (CVE-2026-154428) or on
+  merge (CVE-2026-154429).
+- **libcurl 8.24.0 on Windows**, up from 8.23.0, clearing the open curl advisories against the
+  Windows build, including three in Schannel, the TLS backend it uses (CVE-2026-115529,
+  CVE-2026-124332, CVE-2026-124335). Linux builds use the system libcurl and are unaffected.
+
 ## 2026.11.2 — 2026-11-22
 
 Dependency security updates, and the graph chart no longer shows the terminal's own background.
